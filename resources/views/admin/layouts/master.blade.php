@@ -8,9 +8,13 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Dashboard -@yield('title')</title>
     <link rel="shortcut icon" href="{{ asset('admin') }}/images/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="{{ asset('admin') }}/styles/theme.css" rel="stylesheet" />
     <link href="{{ asset('admin') }}/styles/style.css" rel="stylesheet" />
     <link href="{{ asset('admin') }}/assets/custom/custom.css" rel="stylesheet" />
+    <link href="{{ asset('admin') }}/assets/custom/modern-theme.css?v={{ filemtime(public_path('admin/assets/custom/modern-theme.css')) }}" rel="stylesheet" />
 
     @stack('styles')
 

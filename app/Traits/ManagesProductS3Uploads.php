@@ -67,8 +67,14 @@ trait ManagesProductS3Uploads
             ->where('sort_order', $file->sort_order)
             ->get();
 
+        $defaultDisk = (string) config('file-manager.default_disk', 'public');
+
         foreach ($siblings as $sibling) {
-            Storage::disk($sibling->disk)->delete($sibling->s3_key);
+            $disk = (! empty($sibling->disk) && $sibling->disk !== 's3' && is_array(config("filesystems.disks.{$sibling->disk}")))
+                ? (string) $sibling->disk
+                : $defaultDisk;
+
+            Storage::disk($disk)->delete($sibling->s3_key);
             $sibling->delete();
         }
 

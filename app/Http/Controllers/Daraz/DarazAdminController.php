@@ -614,7 +614,13 @@ class DarazAdminController extends Controller
             foreach ($s3Files as $f) {
                 if (!empty($f->s3_key)) {
                     try {
-                        $url = \Illuminate\Support\Facades\Storage::disk($f->disk ?: config('filesystems.default', 's3'))->url($f->s3_key);
+                        $defaultDisk = (string) config('file-manager.default_disk', 'public');
+                        $disk = (! empty($f->disk) && $f->disk !== 's3' && is_array(config("filesystems.disks.{$f->disk}")))
+                            ? (string) $f->disk
+                            : $defaultDisk;
+                        $url = $disk === 'public'
+                            ? asset('storage/'.ltrim((string) $f->s3_key, '/'))
+                            : \Illuminate\Support\Facades\Storage::disk($disk)->url($f->s3_key);
                         if (str_starts_with($url, 'http')) {
                             $images[] = $url;
                         }

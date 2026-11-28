@@ -16,13 +16,14 @@ class S3UploadService implements S3UploadServiceInterface
     /**
      * @return array{s3_key: string, file_name: string, mime_type: string|null, file_size: int, disk: string}
      */
-    public function upload(UploadedFile $file, string $folder, string $disk, string $visibility = 'private'): array
+    public function upload(UploadedFile $file, string $folder, string $disk, string $visibility = 'public'): array
     {
+        $resolvedDisk = $this->resolveDisk($disk);
         $extension = strtolower((string) $file->getClientOriginalExtension());
         $fileName = Str::uuid()->toString().'.'.$extension;
         $key = $this->normalizeFolder($folder).'/'.$fileName;
 
-        $storedPath = Storage::disk($disk)->putFileAs(
+        $storedPath = Storage::disk($resolvedDisk)->putFileAs(
             dirname($key),
             $file,
             basename($key),
@@ -30,7 +31,7 @@ class S3UploadService implements S3UploadServiceInterface
         );
 
         if ($storedPath === false) {
-            throw new RuntimeException('Unable to upload file to storage.');
+            throw new RuntimeException('Unable to upload file to local storage.');
         }
 
         return [
@@ -38,7 +39,7 @@ class S3UploadService implements S3UploadServiceInterface
             'file_name' => $fileName,
             'mime_type' => $file->getMimeType(),
             'file_size' => (int) $file->getSize(),
-            'disk' => $disk,
+            'disk' => $resolvedDisk,
         ];
     }
 
@@ -48,25 +49,52 @@ class S3UploadService implements S3UploadServiceInterface
             return false;
         }
 
-        return Storage::disk($disk)->delete($key);
+        return Storage::disk($this->resolveDisk($disk))->delete($key);
     }
 
     public function publicUrl(string $key, string $disk): string
     {
-        return Storage::disk($disk)->url($key);
+        $resolvedDisk = $this->resolveDisk($disk);
+
+        if ($resolvedDisk === 'public') {
+            return asset('storage/'.ltrim($key, '/'));
+        }
+
+        return Storage::disk($resolvedDisk)->url($key);
     }
 
     public function temporaryUrl(string $key, string $disk, ?int $minutes = null): string
     {
+        $resolvedDisk = $this->resolveDisk($disk);
+
+        if (config("filesystems.disks.{$resolvedDisk}.driver") === 'local') {
+            return $this->publicUrl($key, $resolvedDisk);
+        }
+
         $expiration = CarbonImmutable::now()->addMinutes(
             $minutes ?? (int) config('file-manager.temporary_url_minutes', 1440)
         );
 
-        if (method_exists(Storage::disk($disk), 'temporaryUrl')) {
-            return Storage::disk($disk)->temporaryUrl($key, $expiration);
+        try {
+            if (method_exists(Storage::disk($resolvedDisk), 'temporaryUrl')) {
+                return Storage::disk($resolvedDisk)->temporaryUrl($key, $expiration);
+            }
+        } catch (\Throwable $e) {
+            // Fall back to public local URL
         }
 
-        return $this->publicUrl($key, $disk);
+        return $this->publicUrl($key, $resolvedDisk);
+    }
+
+    private function resolveDisk(string $disk): string
+    {
+        $defaultDisk = (string) config('file-manager.default_disk', 'public');
+
+        if ($disk === '' || $disk === 's3' || ! is_array(config("filesystems.disks.{$disk}"))) {
+            return $defaultDisk;
+        }
+
+        return $disk;
     }
 
     private function normalizeFolder(string $folder): string

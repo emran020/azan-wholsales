@@ -120,8 +120,8 @@ class FileManagerService implements FileManagerServiceInterface
         $metadata = $this->storage->upload(
             $file,
             $this->resolveUploadFolder($model, (string) $config['folder']),
-            (string) ($config['disk'] ?? config('file-manager.default_disk', 's3')),
-            (string) ($config['visibility'] ?? config('file-manager.default_visibility', 'private'))
+            (string) ($config['disk'] ?? config('file-manager.default_disk', 'public')),
+            (string) ($config['visibility'] ?? config('file-manager.default_visibility', 'public'))
         );
 
         return $this->files->create([
@@ -474,7 +474,8 @@ class FileManagerService implements FileManagerServiceInterface
      */
     private function formatFile(File $file): array
     {
-        $publicUrl = $this->storage->publicUrl($file->s3_key, $file->disk);
+        $publicUrl = $this->storage->publicUrl($file->s3_key, (string) ($file->disk ?? 'public'));
+        $isS3Driver = config("filesystems.disks.{$file->disk}.driver") === 's3';
         $hasCdnUrl = (bool) config('filesystems.disks.s3.url');
         $isPrivate = str_contains((string) $file->s3_key, '/private/')
             || str_starts_with((string) $file->s3_key, 'private/')
@@ -484,7 +485,7 @@ class FileManagerService implements FileManagerServiceInterface
 
         return [
             'id' => (int) $file->id,
-            'url' => ($file->disk === 's3' && (! $hasCdnUrl || $isPrivate))
+            'url' => ($isS3Driver && (! $hasCdnUrl || $isPrivate))
                 ? $this->signedUrlOrNull($file)
                 : $publicUrl,
             'public_url' => $publicUrl,

@@ -50,32 +50,17 @@ class File extends Model
             return null;
         }
 
-        if ($this->disk === 's3') {
-            $hasCdnUrl = (bool) config('filesystems.disks.s3.url');
-            $isPrivate = str_contains((string) $this->s3_key, '/private/')
-                || str_starts_with((string) $this->s3_key, 'private/')
-                || str_contains((string) $this->s3_key, 'orders/')
-                || str_contains((string) $this->s3_key, 'prescriptions/')
-                || ! str_contains((string) $this->s3_key, '/public/');
+        $defaultDisk = (string) config('file-manager.default_disk', 'public');
+        $disk = (! empty($this->disk) && $this->disk !== 's3' && is_array(config("filesystems.disks.{$this->disk}")))
+            ? (string) $this->disk
+            : $defaultDisk;
 
-            if ($hasCdnUrl && ! $isPrivate) {
-                return Storage::disk('s3')->url($this->s3_key);
-            }
-
-            try {
-                // Same window the file manager signs with, so a URL's lifetime
-                // doesn't depend on which read path produced it.
-                return Storage::disk('s3')->temporaryUrl(
-                    $this->s3_key,
-                    now()->addMinutes((int) config('file-manager.temporary_url_minutes', 1440))
-                );
-            } catch (\Throwable $e) {
-                return Storage::disk('s3')->url($this->s3_key);
-            }
+        if ($disk === 'public') {
+            return asset('storage/'.ltrim((string) $this->s3_key, '/'));
         }
 
         try {
-            return Storage::disk($this->disk ?? 'public')->url($this->s3_key);
+            return Storage::disk($disk)->url($this->s3_key);
         } catch (\Throwable $e) {
             return null;
         }

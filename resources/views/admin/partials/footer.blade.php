@@ -3,6 +3,5 @@
     <i class="fa fa-chevron-circle-up"></i>
 </a>
 
-    <p style="text-align:center;">&copy; 2022 Azan Wholesale (<a href="documentation.pdf" target="_blank">v1.0</a>
-        )  - Page rendered in <strong>{{ (microtime(true) - LARAVEL_START) }}</strong> seconds</p>
+    <p style="text-align:center;">&copy; {{ date('Y') }} <strong>Azan Wholesale</strong> &middot; Admin Panel &middot; Rendered in <strong>{{ number_format(microtime(true) - LARAVEL_START, 3) }}s</strong></p>
 </footer>

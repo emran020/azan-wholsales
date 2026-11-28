@@ -55,18 +55,14 @@ class ProductOrder extends Model
             return (string) $this->attachment;
         }
 
-        try {
-            return Storage::disk('s3')->temporaryUrl(
-                (string) $this->attachment,
-                now()->addMinutes((int) config('file-manager.temporary_url_minutes', 1440))
-            );
-        } catch (\Throwable $e) {
-            try {
-                return Storage::disk('s3')->url((string) $this->attachment);
-            } catch (\Throwable $e2) {
-                return asset((string) $this->attachment);
-            }
+        $disk = (string) config('file-manager.default_disk', 'public');
+        $path = ltrim((string) $this->attachment, '/');
+
+        if ($disk === 'public' && Storage::disk('public')->exists($path)) {
+            return asset('storage/'.$path);
         }
+
+        return asset($path);
     }
 
 

@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'default_disk' => env('FILE_MANAGER_DISK', 's3'),
-    'default_visibility' => env('FILE_MANAGER_VISIBILITY', 'private'),
+    'default_disk' => env('FILE_MANAGER_DISK', 'public'),
+    'default_visibility' => env('FILE_MANAGER_VISIBILITY', 'public'),
     'base_path' => env('FILE_MANAGER_BASE_PATH', ''),
     'default_max_size_kb' => (int) env('FILE_MANAGER_MAX_SIZE_KB', 10240),
     'temporary_url_minutes' => (int) env('FILE_MANAGER_TEMPORARY_URL_MINUTES', 1440),
