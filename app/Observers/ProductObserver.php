@@ -18,7 +18,7 @@ class ProductObserver
         'name',
         'description',
         'short_description',
-        'status_2',
+        'status',
         'weight',
         'brand_id',
         'product_type',

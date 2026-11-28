@@ -33,3 +33,18 @@ Schedule::command('daraz:refresh-token')
     ->timezone('Asia/Dhaka')
     ->dailyAt('04:00')
     ->withoutOverlapping();
+
+Schedule::command('wholesaler:sync')
+    ->timezone('Asia/Dhaka')
+    ->everyFiveMinutes()
+    ->withoutOverlapping();
+
+Schedule::command('routing:recalculate-health')
+    ->timezone('Asia/Dhaka')
+    ->everyTenMinutes()
+    ->withoutOverlapping();
+
+Schedule::command('routing:prune-api-logs --days=30')
+    ->timezone('Asia/Dhaka')
+    ->dailyAt('03:00')
+    ->withoutOverlapping();

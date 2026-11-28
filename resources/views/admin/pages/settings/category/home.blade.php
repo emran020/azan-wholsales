@@ -224,12 +224,12 @@
                                                 {{ $item->name }}
                                             </td>
                                             <td>
-                                                @if ($item->status_2 == 0)
+                                                @if ($item->status == 0)
                                                     <span onclick="getHomeID({{ $item->id }})" data-toggle="modal"
                                                         data-target="#activeModal" class="row_status label label-danger">
                                                         <i class="fa fa-close"></i>&nbsp;{{ 'Deactive' }}
                                                     </span>
-                                                @elseif ($item->status_2 == 1)
+                                                @elseif ($item->status == 1)
                                                     <span onclick="getHomeID({{ $item->id }})" data-toggle="modal"
                                                         data-target="#deactiveModal" class="row_status label label-success">
                                                         <i class="fa fa-check"></i>&nbsp;{{ 'Active' }}

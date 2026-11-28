@@ -107,12 +107,11 @@ trait RecordsProductActivity
     ): void {
         $typeLabel = $this->productTypeLabel($product);
         $identifier = $this->productIdentifier($product);
-        $channel = $column === 'status_2' ? 'Eurasia' : 'Savers Pharma';
         $statusLabel = $newStatus === 1 ? 'Published' : 'Unpublished';
 
         $this->recordActivity?->__invoke(
             event: 'status_changed',
-            description: "{$typeLabel} [{$identifier}] {$channel} status changed to {$statusLabel}",
+            description: "{$typeLabel} [{$identifier}] status changed to {$statusLabel}",
             subject: $product,
             logName: self::PRODUCT_ACTIVITY_LOG_NAME,
             old: [$column => $oldStatus],

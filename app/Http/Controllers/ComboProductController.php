@@ -575,24 +575,6 @@ class ComboProductController extends Controller
         $this->recordProductStatusChanged($product, 'status', $oldStatus, 0);
         return back();
     }
-    public function productPublishForEurasia($id)
-    {
-        $product = Product::findOrFail($id);
-        $oldStatus = (int) $product->status_2;
-        $product->update(['status_2' => 1, 'updated_by' => Auth::id()]);
-        app(MeilisearchProductService::class)->indexProduct($product);
-        $this->recordProductStatusChanged($product, 'status_2', $oldStatus, 1);
-        return back();
-    }
-    public function productUnPublishForEurasia($id)
-    {
-        $product = Product::findOrFail($id);
-        $oldStatus = (int) $product->status_2;
-        $product->update(['status_2' => 0, 'updated_by' => Auth::id()]);
-        app(MeilisearchProductService::class)->indexProduct($product);
-        $this->recordProductStatusChanged($product, 'status_2', $oldStatus, 0);
-        return back();
-    }
 
     public function getSingleProducts(Request $request)
     {

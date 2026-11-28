@@ -18,7 +18,7 @@
         <div>
             <h2 style="float:none; margin:0; padding:0; font-size:18px; font-weight:700;"><i class="fa fa-cubes"
                     style="border:none; width:auto; height:auto; margin:0 6px 0 0; padding:0;"></i> Eligible Products
-                (<code>product_type = 1</code> &amp; <code>status_2 = 1</code>)</h2>
+                (<code>product_type = 1</code> &amp; <code>status = 1</code>)</h2>
             <small class="text-muted">Active Price Adjustment:
                 <strong>{{ number_format((float) $account->price_percentage, 2) }}%</strong> on <code>price_2</code>
                 (MRP) &amp; <code>wholesale_price</code> (Offer / Sell)</small>
@@ -402,7 +402,7 @@
                             + '      <tr><th style="width:130px;">SKU</th><td><code>' + esc(p.sku) + '</code></td></tr>'
                             + '      <tr><th>Brand</th><td>' + esc(p.brand_name) + '</td></tr>'
                             + '      <tr><th>Weight</th><td>' + esc(p.weight || 'Default') + '</td></tr>'
-                            + '      <tr><th>Eligibility</th><td><code>product_type=' + esc(p.product_type) + '</code>, <code>status_2=' + esc(p.status_2) + '</code></td></tr>'
+                            + '      <tr><th>Eligibility</th><td><code>product_type=' + esc(p.product_type) + '</code>, <code>status=' + esc(p.status) + '</code></td></tr>'
                             + '      <tr><th>Daraz Status</th><td>' + mapHtml + '</td></tr>'
                             + '    </table>'
                             + '  </div>'

@@ -86,9 +86,7 @@
                             $featureImage = $product->resolveFeatureImage();
                             $warehousePrice = $product->prices->first();
                             $isAssignedInCategoryProduct = in_array((int) $product->id, $assignedProductIds ?? [], true);
-                            $detailsUrl = (int) $product->product_type === 4
-                                ? route('admin.product.all-medecine-details', $product->id)
-                                : route('admin.product.all-details', $product->id);
+                            $detailsUrl = route('admin.product.all_details', $product->id);
                         @endphp
                         <tr class="js-generic-product-row" data-product-id="{{ $product->id }}">
                             <td style="padding:10px 12px; vertical-align:middle; text-align:center;">

@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 class ImportDarazProductsCommand extends Command
 {
     protected $signature = 'daraz:import-products {--account= : Daraz account ID} {--limit=500 : Max products to queue}';
-    protected $description = 'Queue eligible products (product_type=1 and status_2=1) for import to Daraz Seller Panel';
+    protected $description = 'Queue eligible products (product_type=1 and status=1) for import to Daraz Seller Panel';
 
     public function handle(): int
     {
@@ -35,7 +35,7 @@ class ImportDarazProductsCommand extends Command
 
         $productIds = DB::table('products')
             ->where('product_type', 1)
-            ->where('status_2', 1)
+            ->where('status', 1)
             ->whereNull('deleted_at')
             ->whereNotIn('id', $alreadySynced)
             ->orderBy('id')
@@ -44,7 +44,7 @@ class ImportDarazProductsCommand extends Command
             ->all();
 
         if (empty($productIds)) {
-            $this->info('All eligible products (product_type=1, status_2=1) are already synced.');
+            $this->info('All eligible products (product_type=1, status=1) are already synced.');
             return self::SUCCESS;
         }
 

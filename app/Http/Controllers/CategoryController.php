@@ -46,7 +46,6 @@ class CategoryController extends Controller
         $search = trim((string) $request->input('search', ''));
         $parentId = $request->input('parent_id');
         $status = $request->input('status');
-        $status2 = $request->input('status_2');
         $hasProducts = $request->input('has_products');
         $sort = (string) $request->input('sort', 'id_desc');
 
@@ -83,10 +82,6 @@ class CategoryController extends Controller
 
         if ($status !== null && $status !== '' && in_array((string) $status, ['0', '1'], true)) {
             $query->where('status', (int) $status);
-        }
-
-        if ($status2 !== null && $status2 !== '' && in_array((string) $status2, ['0', '1'], true)) {
-            $query->where('status_2', (int) $status2);
         }
 
         if ($hasProducts === 'with_products') {
@@ -174,8 +169,7 @@ class CategoryController extends Controller
             'meta_title' => $meta_title,
             'meta_keyword' => $meta_keyword,
             'meta_description' => $request->meta_description,
-            'status' => $web_id === 2 ? 0 : 1,
-            'status_2' => $web_id === 2 ? 1 : 0,
+            'status' => 1,
         ];
 
         $category = Category::create($catData);
@@ -284,7 +278,6 @@ class CategoryController extends Controller
             'meta_keyword' => $request->meta_keyword,
             'meta_description' => $request->meta_description,
             'status' => $oldData->status,
-            'status_2' => $oldData->status_2,
         ];
 
         //return $catData;
@@ -379,9 +372,9 @@ class CategoryController extends Controller
 
         $parent_categories = Category::whereNull('parent_id')
             ->with(['subcategories' => function($q) {
-                $q->select('id', 'web_id', 'name', 'parent_id', 'status', 'status_2');
+                $q->select('id', 'web_id', 'name', 'parent_id', 'status');
             }])
-            ->select('id', 'web_id', 'name', 'status', 'status_2')
+            ->select('id', 'web_id', 'name', 'status')
             ->orderBy('name', 'ASC')
             ->get();
 
@@ -483,14 +476,14 @@ class CategoryController extends Controller
             $queryHome2->where('name', 'LIKE', '%' . $search_home2 . '%');
         }
         $home2 = $queryHome2->orderBy('showing_order_2', 'ASC')
-            ->paginate($per_page, ['id', 'name', 'status_2', 'showing_order_2'], 'page_home2')
+            ->paginate($per_page, ['id', 'name', 'status', 'showing_order_2'], 'page_home2')
             ->withQueryString();
 
         $parent_categories = Category::whereNull('parent_id')
             ->with(['subcategories' => function($q) {
-                $q->select('id', 'web_id', 'name', 'parent_id', 'status', 'status_2');
+                $q->select('id', 'web_id', 'name', 'parent_id', 'status');
             }])
-            ->select('id', 'web_id', 'name', 'status', 'status_2')
+            ->select('id', 'web_id', 'name', 'status')
             ->orderBy('name', 'ASC')
             ->get();
 
@@ -576,25 +569,15 @@ class CategoryController extends Controller
             ->with('info', 'Home Category Status change successfully');
     }
 
-    // category publish & unpublish for two sites
+    // category publish & unpublish
     public function Publish($id)
     {
-        $this->changeCategoryPublishStatus((int) $id, 'status', 1, 'Category [%s] Savers Pharma status changed to Published');
+        $this->changeCategoryPublishStatus((int) $id, 'status', 1, 'Category [%s] status changed to Published');
         return back();
     }
     public function UnPublish($id)
     {
-        $this->changeCategoryPublishStatus((int) $id, 'status', 0, 'Category [%s] Savers Pharma status changed to Unpublished');
-        return back();
-    }
-    public function PublishForEurasia($id)
-    {
-        $this->changeCategoryPublishStatus((int) $id, 'status_2', 1, 'Category [%s] Eurasia status changed to Published');
-        return back();
-    }
-    public function UnPublishForEurasia($id)
-    {
-        $this->changeCategoryPublishStatus((int) $id, 'status_2', 0, 'Category [%s] Eurasia status changed to Unpublished');
+        $this->changeCategoryPublishStatus((int) $id, 'status', 0, 'Category [%s] status changed to Unpublished');
         return back();
     }
 
@@ -713,7 +696,7 @@ class CategoryController extends Controller
                                   ->paginate($per_page)
                                   ->withQueryString();
 
-        $categories = Category::select('id', 'name', 'status', 'status_2')->orderBy('id', 'DESC')->get();
+        $categories = Category::select('id', 'name', 'status')->orderBy('id', 'DESC')->get();
 
         return view('admin.pages.settings.category.sliderlist', compact('categories', 'sliderCategories'));
     }
@@ -766,7 +749,7 @@ class CategoryController extends Controller
         if ($request->ajax()) {
             $id = $request->id;
             $slider = SliderCategory::with('files')->findOrFail($id);
-            $categories = Category::select('id', 'name', 'status', 'status_2')->orderBy('id', 'DESC')->get();
+            $categories = Category::select('id', 'name', 'status')->orderBy('id', 'DESC')->get();
             $view = view('admin.pages.settings.category.slideredit', compact('slider', 'categories'))->render();
             return response()->json(['html' => $view]);
         }
@@ -939,7 +922,7 @@ class CategoryController extends Controller
             ->paginate($per_page)
             ->withQueryString();
 
-        $categories = Category::select('id', 'name', 'status', 'status_2')->orderBy('name', 'asc')->get();
+        $categories = Category::select('id', 'name', 'status')->orderBy('name', 'asc')->get();
         return view('admin.pages.settings.category.promolist', compact('categories', 'promoCategories'));
     }
     
@@ -1022,7 +1005,7 @@ class CategoryController extends Controller
         if ($request->ajax()) {
             $id = $request->id;
             $promo = PromoCategory::with('files')->findOrFail($id);
-            $categories = Category::select('id', 'name', 'status', 'status_2')->orderBy('name', 'asc')->get();
+            $categories = Category::select('id', 'name', 'status')->orderBy('name', 'asc')->get();
             $view = view('admin.pages.settings.category.promo_category_edit', compact('promo', 'categories'))->render();
             return response()->json(['html' => $view]);
         }

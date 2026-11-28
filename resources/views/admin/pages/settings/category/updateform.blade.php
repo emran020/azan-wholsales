@@ -64,13 +64,9 @@
             </div>
             <div class="col-md-6">
                 @php
-                    $selectedWebId = $cat->web_id
-                        ? (int) $cat->web_id
-                        : (($cat->status_2 == 1 && $cat->status == 0) ? 2 : 1);
-                    $initialCategories = $selectedWebId === 2
-                        ? $categories->where('status_2', 1)
-                        : $categories->where('status', 1);
-                    $statusField = $selectedWebId === 2 ? 'status_2' : 'status';
+                    $selectedWebId = $cat->web_id ? (int) $cat->web_id : 1;
+                    $initialCategories = $categories->where('status', 1);
+                    $statusField = 'status';
                 @endphp
                 <div class="md-form mb-4">
                     <label data-error="wrong" data-success="right" for="update_web_id">Website *</label>
@@ -128,13 +124,13 @@
 
                     <script type="text/template" id="update_eurasia_parent_options">
                         <option value="">Select Category</option>
-                        @forelse($categories->where('status_2', 1) as $category)
+                        @forelse($categories->where('status', 1) as $category)
                             @if ($category->id != $cat->id)
                                 <option value="{{ $category->id }}" {{ $cat->parent_id == $category->id ? 'selected' : '' }}>
                                     <strong>{{ Str::upper($category->name) }}</strong>
                                 </option>
                                 <optgroup label="Sub For {{ Str::upper($category->name) }}">
-                                    @forelse($category->subcategories->where('status_2', 1) as $subcategory)
+                                    @forelse($category->subcategories->where('status', 1) as $subcategory)
                                         @if ($subcategory->id != $cat->id)
                                             <option value="{{ $subcategory->id }}" {{ $cat->parent_id == $subcategory->id ? 'selected' : '' }}>
                                                 {{ $subcategory->name }}

@@ -96,7 +96,6 @@
                                     <th style="min-width:150px;">Quantity</th>
                                     <th>Total Qty</th>
                                     <th>Status</th>
-                                    <th>Status<small>(Eurasia)</small></th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -168,13 +167,6 @@
                                         @endif
                                     </td>
                                     <td>
-                                        @if ($product->status_2 == 1)
-                                            <span class="label label-info">Published</span>
-                                        @else
-                                            <span class="label label-warning">Unpublish</span>
-                                        @endif
-                                    </td>
-                                    <td>
                                         <div class="text-center">
                                             <div class="btn-group text-left">
                                                 <button type="button"
@@ -225,23 +217,6 @@
                                                                 action="{{ route('admin.product.unpublish', $product->id) }}">
                                                                 {{ csrf_field() }}
                                                             </form>
-                                                        @endif
-                                                    </li>
-                                                    <li>
-                                                        @if ($product->status_2 == 0)
-                                                            @if ($product->cost_price == 0)
-                                                                <a onclick="aleartCostPrice()">
-                                                                    <i class="fa fa-toggle-on"></i> Publish<small>(Eurasia)</small>
-                                                                </a>
-                                                            @else
-                                                                <a href="{{ route('admin.product.publish.eurasia', $product->id) }}">
-                                                                    <i class="fa fa-toggle-on"></i> Publish<small>(Eurasia)</small>
-                                                                </a>
-                                                            @endif
-                                                        @else
-                                                            <a  href="{{ route('admin.product.unpublish.eurasia', $product->id) }}">
-                                                                <i class="fa fa-toggle-off"></i> UnPublish<small>(Eurasia)</small>
-                                                            </a>
                                                         @endif
                                                     </li>
                                                     <li>

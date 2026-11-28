@@ -553,20 +553,11 @@
                                 </div>
 
                                 <div class="col-sm-6 col-md-2 form-group-compact">
-                                    <label for="filter_status">Status (SaversPharma)</label>
+                                    <label for="filter_status">Status</label>
                                     <select name="status" id="filter_status" class="form-control">
                                         <option value="">All Status</option>
                                         <option value="1" {{ ($filters['status'] ?? '') === '1' ? 'selected' : '' }}>Published</option>
                                         <option value="0" {{ ($filters['status'] ?? '') === '0' ? 'selected' : '' }}>Unpublish</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-sm-6 col-md-2 form-group-compact">
-                                    <label for="filter_status_2">Status (Eurasia)</label>
-                                    <select name="status_2" id="filter_status_2" class="form-control">
-                                        <option value="">All Status</option>
-                                        <option value="1" {{ ($filters['status_2'] ?? '') === '1' ? 'selected' : '' }}>Published</option>
-                                        <option value="0" {{ ($filters['status_2'] ?? '') === '0' ? 'selected' : '' }}>Unpublish</option>
                                     </select>
                                 </div>
                             </div>
@@ -898,8 +889,7 @@
                                     <th style="width: 90px; text-align: right;">Cost</th>
                                     <th style="width: 105px; text-align: right;">Price</th>
                                     <th style="width: 85px; text-align: center;">Stock</th>
-                                    <th style="width: 100px; text-align: center;">Status <small>(Savers)</small></th>
-                                    <th style="width: 100px; text-align: center;">Status <small>(Eurasia)</small></th>
+                                    <th style="width: 100px; text-align: center;">Status</th>
                                     <th style="width: 80px; text-align: center;">Actions</th>
                                 </tr>
                             </thead>
@@ -1003,13 +993,6 @@
                                             @endif
                                         </td>
                                         <td class="text-center">
-                                            @if ((int) $product->status_2 === 1)
-                                                <span class="label label-info">Published</span>
-                                            @else
-                                                <span class="label label-warning">Unpublish</span>
-                                            @endif
-                                        </td>
-                                        <td class="text-center">
                                             <a href="{{ route('admin.product.all_details', $product->id) }}"
                                                target="_blank"
                                                class="btn btn-xs btn-info tip"
@@ -1028,7 +1011,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="13" class="text-center" style="padding: 30px; color: #64748b;">
+                                        <td colspan="12" class="text-center" style="padding: 30px; color: #64748b;">
                                             <i class="fa fa-cubes fa-2x" style="display: block; margin-bottom: 8px; opacity: 0.45;"></i>
                                             No products matched your filter criteria.
                                         </td>

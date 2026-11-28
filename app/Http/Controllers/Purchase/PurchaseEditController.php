@@ -16,10 +16,6 @@ class PurchaseEditController extends BaseAction
 
     public function __invoke($id, PurchaseCartService $cartService)
     {
-        if (Purchase::whereKey($id)->medicine()->exists()) {
-            return redirect()->route('admin.medicine-purchase.edit', $id);
-        }
-
         $data = $this->repository->edit($id, $cartService);
         return view('admin.pages.purchases.edit_latest', $data);
     }

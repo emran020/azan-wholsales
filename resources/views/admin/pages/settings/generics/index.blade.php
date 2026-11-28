@@ -116,7 +116,6 @@
                                 <button type="button"
                                         class="js-show-generic-products"
                                         data-url="{{ route('admin.generics.show', $generic->id) }}"
-                                        data-medicine-url="{{ route('admin.medicine-products.index', ['generic_id' => $generic->id]) }}"
                                         data-generic-name="{{ $generic->name }}"
                                         style="background:{{ $productCount > 0 ? '#ebf4ff' : '#edf2f7' }}; color:{{ $productCount > 0 ? '#2b6cb0' : '#718096' }}; border:1px solid {{ $productCount > 0 ? '#bee3f8' : '#e2e8f0' }}; font-size:11px; font-weight:700; padding:3px 11px; border-radius:20px; cursor:pointer; display:inline-flex; align-items:center; gap:5px;"
                                         title="Show products for {{ $generic->name }}">
@@ -168,7 +167,6 @@
                                     <button type="button"
                                             class="js-show-generic-products"
                                             data-url="{{ route('admin.generics.show', $generic->id) }}"
-                                            data-medicine-url="{{ route('admin.medicine-products.index', ['generic_id' => $generic->id]) }}"
                                             data-generic-name="{{ $generic->name }}"
                                             style="width:30px; height:30px; border-radius:7px; background:#e6fffa; color:#2c7a7b; border:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:13px;"
                                             title="Show Products ({{ $productCount }})">
@@ -283,15 +281,9 @@
                 </div>
             </div>
             <div class="modal-footer" style="border-top:1px solid #e2e8f0; padding:12px 20px; display:flex; justify-content:space-between; align-items:center;">
-                <div>
-                    @canany(['medicine-products-list', 'medicine-products-create', 'medicine-products-edit', 'medicine-products-delete'])
-                        <a href="#" id="genericProductsFullListLink" class="btn btn-info btn-sm" style="border-radius:7px; font-weight:600;">
-                            <i class="fa fa-external-link"></i> Open in Medicine Products
-                        </a>
-                    @endcanany
-                </div>
+                <div></div>
                 <div style="display:flex; gap:8px; align-items:center;">
-                    @canany(['generics-edit', 'medicine-products-edit', 'products-edit'])
+                    @canany(['generics-edit', 'products-edit'])
                         <button type="button"
                                 id="js-assign-generic-categories-btn"
                                 class="btn btn-primary btn-sm"

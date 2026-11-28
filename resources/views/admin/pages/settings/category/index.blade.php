@@ -101,20 +101,11 @@
                                 </div>
 
                                 <div class="col-sm-4 col-md-2" style="margin-bottom: 10px;">
-                                    <label for="filter_status" style="font-size: 12px; font-weight: 600;">Status (SaversPharma)</label>
+                                    <label for="filter_status" style="font-size: 12px; font-weight: 600;">Status</label>
                                     <select name="status" id="filter_status" class="form-control">
                                         <option value="">All Status</option>
                                         <option value="1" {{ request('status') === '1' ? 'selected' : '' }}>Published</option>
                                         <option value="0" {{ request('status') === '0' ? 'selected' : '' }}>Unpublish</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-sm-4 col-md-2" style="margin-bottom: 10px;">
-                                    <label for="filter_status_2" style="font-size: 12px; font-weight: 600;">Status (Eurasia)</label>
-                                    <select name="status_2" id="filter_status_2" class="form-control">
-                                        <option value="">All Status</option>
-                                        <option value="1" {{ request('status_2') === '1' ? 'selected' : '' }}>Published</option>
-                                        <option value="0" {{ request('status_2') === '0' ? 'selected' : '' }}>Unpublish</option>
                                     </select>
                                 </div>
                             </div>
@@ -145,7 +136,7 @@
                                         <button type="submit" class="btn btn-primary">
                                             <i class="fa fa-filter"></i> Filter
                                         </button>
-                                        @if(request()->anyFilled(['search', 'parent_id', 'has_products', 'status', 'status_2', 'sort', 'per_page']))
+                                        @if(request()->anyFilled(['search', 'parent_id', 'has_products', 'status', 'sort', 'per_page']))
                                             <a href="{{ route('admin.categories.index') }}" class="btn btn-default" style="margin-left: 5px;">
                                                 <i class="fa fa-refresh"></i> Reset
                                             </a>
@@ -177,8 +168,7 @@
                                     <th>Slug</th>
                                     <th>Parent Category</th>
                                     <th style="text-align: center;">Products</th>
-                                    <th>Status<small>(SaversPhrame)</small></th>
-                                    <th>Status<small>(EurasiaSupplies)</small></th>
+                                    <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -242,13 +232,6 @@
                                                 <span class="label label-warning">Unpublish</span>
                                             @endif
                                         </td>
-                                        <td class="text-center">
-                                            @if ($category->status_2 == 1)
-                                                <span class="label label-info">Published</span>
-                                            @else
-                                                <span class="label label-warning">Unpublish</span>
-                                            @endif
-                                        </td>
                                         <td class="">
                                             <div class="text-center">
                                                 <div class="btn-group text-left">
@@ -268,26 +251,11 @@
                                                         <li>
                                                             @if ($category->status == 0)
                                                                 <a href="{{ route('admin.category.publish', $category->id) }}">
-                                                                    <i class="fa fa-toggle-off"></i> Publish <small>(SaversPharma)</small>
+                                                                    <i class="fa fa-toggle-off"></i> Publish
                                                                 </a>
                                                             @else
                                                                 <a href="{{ route('admin.category.unpublish', $category->id) }}">
-                                                                    <i class="fa fa-toggle-on"></i> UnPublish <small>(SaversPharma)</small>
-                                                                </a>
-                                                            @endif
-                                                        </li>
-                                                        <li>
-                                                            @if ($category->status_2 == 0)
-                                                                <a
-                                                                    href="{{ route('admin.category.publish.eurasia', $category->id) }}">
-                                                                    <i class="fa fa-toggle-off"></i>
-                                                                    Publish<small>(Eurasia)</small>
-                                                                </a>
-                                                            @else
-                                                                <a
-                                                                    href="{{ route('admin.category.unpublish.eurasia', $category->id) }}">
-                                                                    <i class="fa fa-toggle-on"></i>
-                                                                    UnPublish<small>(Eurasia)</small>
+                                                                    <i class="fa fa-toggle-on"></i> UnPublish
                                                                 </a>
                                                             @endif
                                                         </li>
@@ -319,7 +287,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="11" class="text-center" style="padding: 28px; color: #718096;">
+                                        <td colspan="10" class="text-center" style="padding: 28px; color: #718096;">
                                             No categories found matching your filter criteria.
                                         </td>
                                     </tr>
@@ -450,10 +418,10 @@
 
                                     <script type="text/template" id="eurasia_parent_options">
                                         <option value="">Select Category</option>
-                                        @forelse($parent_categories->where('status_2', 1) as $category)
+                                        @forelse($parent_categories->where('status', 1) as $category)
                                             <option value="{{ $category->id }}"><strong>{{ Str::upper($category->name) }}</strong></option>
                                             <optgroup label="Sub For {{ Str::upper($category->name) }}">
-                                                @forelse($category->subcategories->where('status_2', 1) as $subcategory)
+                                                @forelse($category->subcategories->where('status', 1) as $subcategory)
                                                     <option value="{{ $subcategory->id }}">{{ $subcategory->name }}</option>
                                                 @empty
                                                 @endforelse

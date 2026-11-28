@@ -444,7 +444,6 @@ class Product extends Model
     $routeName = match ((int) $this->product_type) {
       2 => 'admin.group-products.edit',
       3 => 'admin.combo-products.edit',
-      4 => 'admin.medicine-products.edit',
       default => 'admin.products.edit',
     };
 
@@ -509,7 +508,6 @@ class Product extends Model
       'product_type' => $this->product_type,
       'group_display_type' => $this->group_display_type ?? 0,
       'status' => $this->status,
-      'status_2' => $this->status_2 ?? 0,
       'short_description' => $this->short_description ?? '',
       'meta_title' => $this->meta_title ?? '',
       'meta_keyword' => $this->meta_keyword ?? '',

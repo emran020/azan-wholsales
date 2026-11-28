@@ -195,28 +195,10 @@
                             <label for="category_id">Category</label>
                             @php
                                 $getCatSiteKey = function ($cat) {
-                                    if ($cat->status == 1 && $cat->status_2 == 1) {
-                                        return 'all';
-                                    }
-                                    if ($cat->status == 1) {
-                                        return 'savers';
-                                    }
-                                    if ($cat->status_2 == 1) {
-                                        return 'eurasia';
-                                    }
-                                    return 'unpublish';
+                                    return $cat->status == 1 ? 'published' : 'unpublish';
                                 };
                                 $formatCatSite = function ($cat) {
-                                    if ($cat->status == 1 && $cat->status_2 == 1) {
-                                        return ' [All]';
-                                    }
-                                    if ($cat->status == 1) {
-                                        return ' [Savers]';
-                                    }
-                                    if ($cat->status_2 == 1) {
-                                        return ' [Eurasia]';
-                                    }
-                                    return ' [Unpublish]';
+                                    return $cat->status == 1 ? '' : ' [Unpublish]';
                                 };
                             @endphp
                             <select class="form-control" name="category_id[]" multiple="" id="category_id" required>

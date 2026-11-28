@@ -18,7 +18,7 @@ class SaleProductSearchController extends Controller
     public function __invoke(Request $request)
     {
         $search_result = $request->term;
-        $statusField = $request->webId == 1 ? 'status' : 'status_2';
+        $statusField = 'status';
         $products = collect();
         $results = [];
 

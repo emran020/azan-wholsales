@@ -291,10 +291,8 @@
                                         Category Name *
                                     </label>
                                     @php
-                                        if ((int) old('web_id') === 1) {
+                                        if (in_array((int) old('web_id'), [1, 2], true)) {
                                             $initialPromoCategories = $categories->where('status', 1);
-                                        } elseif ((int) old('web_id') === 2) {
-                                            $initialPromoCategories = $categories->where('status_2', 1);
                                         } else {
                                             $initialPromoCategories = collect();
                                         }
@@ -321,7 +319,7 @@
 
                                     <script type="text/template" id="eurasia_promo_category_options">
                                         <option value="" selected disabled>Select Category</option>
-                                        @foreach ($categories->where('status_2', 1) as $category)
+                                        @foreach ($categories->where('status', 1) as $category)
                                             <option value="{{ $category->id }}">{{ $category->name }}</option>
                                         @endforeach
                                     </script>

@@ -97,7 +97,6 @@
                                     <th>Category</th>
                                     <th>Price</th>
                                     <th>Status</th>
-                                    <th>Status<small>(Eurasia)</small></th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -176,13 +175,6 @@
                                                 <span class="label label-warning">Unpublish</span>
                                             @endif
                                         </td>
-                                        <td class="text-center">
-                                            @if ($product->status_2 == 1)
-                                                <span class="label label-info">Published</span>
-                                            @else
-                                                <span class="label label-warning">Unpublish</span>
-                                            @endif
-                                        </td>
                                         <td class="">
                                             <div class="text-center">
                                                 <div class="text-left btn-group">
@@ -215,21 +207,6 @@
                                                                 <a
                                                                     href="{{ route('admin.product.unpublishcombo', $product->id) }}">
                                                                     <i class="fa fa-toggle-on"></i> UnPublish
-                                                                </a>
-                                                            @endif
-                                                        </li>
-                                                        <li>
-                                                            @if ($product->status_2 == 0)
-                                                                <a
-                                                                    href="{{ route('admin.product.publishcombo.eurasia', $product->id) }}">
-                                                                    <i class="fa fa-toggle-off"></i>
-                                                                    Publish<small>(Eurasia)</small>
-                                                                </a>
-                                                            @else
-                                                                <a
-                                                                    href="{{ route('admin.product.unpublishcombo.eurasia', $product->id) }}">
-                                                                    <i class="fa fa-toggle-on"></i>
-                                                                    UnPublish<small>(Eurasia)</small>
                                                                 </a>
                                                             @endif
                                                         </li>

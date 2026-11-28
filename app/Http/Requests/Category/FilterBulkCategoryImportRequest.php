@@ -79,7 +79,6 @@ class FilterBulkCategoryImportRequest extends FormRequest
             'price_max'       => ['nullable', 'numeric', 'min:0'],
             'has_offer'       => ['nullable', Rule::in(['0', '1'])],
             'status'          => ['nullable', Rule::in(['0', '1'])],
-            'status_2'        => ['nullable', Rule::in(['0', '1'])],
             'cold_chain'      => ['nullable', Rule::in(['0', '1'])],
             'flag'            => ['nullable', 'string', Rule::in([
                 'featured',
@@ -149,7 +148,6 @@ class FilterBulkCategoryImportRequest extends FormRequest
             'price_max'       => trim((string) $this->input('price_max', '')),
             'has_offer'       => trim((string) $this->input('has_offer', '')),
             'status'          => trim((string) $this->input('status', '')),
-            'status_2'        => trim((string) $this->input('status_2', '')),
             'cold_chain'      => trim((string) $this->input('cold_chain', '')),
             'flag'            => trim((string) $this->input('flag', '')),
             'date_from'       => trim((string) $this->input('date_from', '')),

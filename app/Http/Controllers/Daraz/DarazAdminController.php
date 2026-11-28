@@ -59,7 +59,7 @@ class DarazAdminController extends Controller
         $stats = [
             'eligible_products' => DB::table('products')
                 ->where('product_type', 1)
-                ->where('status_2', 1)
+                ->where('status', 1)
                 ->whereNull('deleted_at')
                 ->count(),
             'synced_products' => DarazProductMapping::where('daraz_account_id', $account->id)
@@ -319,7 +319,7 @@ class DarazAdminController extends Controller
             ->appends($request->query());
 
         $localCategories = Category::select('id', 'name')
-            ->where('status_2', 1)
+            ->where('status', 1)
             ->orderBy('name')
             ->get();
 
@@ -460,14 +460,14 @@ class DarazAdminController extends Controller
                     ->where('dpm.daraz_account_id', '=', $account->id);
             })
             ->where('p.product_type', 1)
-            ->where('p.status_2', 1)
+            ->where('p.status', 1)
             ->whereNull('p.deleted_at')
             ->select([
                 'p.id',
                 'p.sku',
                 'p.name',
                 'p.product_type',
-                'p.status_2',
+                'p.status',
                 'p.wholesale_price',
                 'pp.price_2',
                 'pp.offer_price_2',
@@ -540,7 +540,7 @@ class DarazAdminController extends Controller
                 'p.sku',
                 'p.name',
                 'p.product_type',
-                'p.status_2',
+                'p.status',
                 'p.weight',
                 'p.wholesale_price',
                 'p.short_description',
@@ -668,7 +668,7 @@ class DarazAdminController extends Controller
                 'weight'            => $product->weight,
                 'wholesale_price'   => (float) ($product->wholesale_price ?? 0),
                 'product_type'      => (int) $product->product_type,
-                'status_2'          => (int) $product->status_2,
+                'status'            => (int) $product->status,
                 'short_description' => strip_tags((string) ($product->short_description ?? '')),
                 'edit_url'          => url("/admin/products/{$product->id}/edit"),
             ],
@@ -742,7 +742,7 @@ class DarazAdminController extends Controller
                     ->where('pp.price_2', '>', 0);
             })
             ->where('p.product_type', 1)
-            ->where('p.status_2', 1)
+            ->where('p.status', 1)
             ->whereNull('p.deleted_at')
             ->whereNotIn('p.id', $alreadySyncedIds)
             ->orderBy('p.id')
@@ -754,7 +754,7 @@ class DarazAdminController extends Controller
         if (empty($productIds)) {
             return redirect()
                 ->route('admin.daraz.products')
-                ->with('success', 'All eligible products (product_type=1 & status_2=1) are already synced to Daraz.');
+                ->with('success', 'All eligible products (product_type=1 & status=1) are already synced to Daraz.');
         }
 
         $chunks = array_chunk($productIds, 10);
@@ -767,7 +767,7 @@ class DarazAdminController extends Controller
 
         return redirect()
             ->route('admin.daraz.products')
-            ->with('success', "Queued {$count} eligible product(s) in {$batchCount} batch(es) for import to Daraz (product_type=1 & status_2=1).");
+            ->with('success', "Queued {$count} eligible product(s) in {$batchCount} batch(es) for import to Daraz (product_type=1 & status=1).");
     }
 
     public function syncSingleProduct(int $productId, Request $request): RedirectResponse

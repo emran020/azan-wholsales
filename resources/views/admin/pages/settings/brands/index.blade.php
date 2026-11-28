@@ -632,8 +632,7 @@
                                     <th>Name</th>
                                     <th>Slug</th>
                                     <th>Code</th>
-                                    <th>Status <small>(Savers Pharma)</small></th>
-                                    <th>Status <small>(Eurasia)</small> </th>
+                                    <th>Status</th>
                                     <th style="width:100px;">Actions</th>
                                 </tr>
                             </thead>
@@ -713,13 +712,6 @@
                                                 <span class="label label-warning">Unpublish</span>
                                             @endif
                                         </td>
-                                        <td class="text-center">
-                                            @if ($brand->status_2 == 1)
-                                                <span class="label label-info">Published</span>
-                                            @else
-                                                <span class="label label-warning">Unpublish</span>
-                                            @endif
-                                        </td>
                                         <td>
                                             <div class="text-center">
                                                 <div class="btn-group text-left">
@@ -730,24 +722,11 @@
                                                         <li>
                                                             @if ($brand->status == 0)
                                                                 <a href="{{ route('admin.brand.publish', $brand->id) }}">
-                                                                    <i class="fa fa-toggle-off"></i> Publish <small>(Savers Pharma)</small>
+                                                                    <i class="fa fa-toggle-off"></i> Publish
                                                                 </a>
                                                             @else
                                                                 <a href="{{ route('admin.brand.unpublish', $brand->id) }}">
-                                                                    <i class="fa fa-toggle-on"></i> UnPublish <small>(Savers Pharma)</small>
-                                                                </a>
-                                                            @endif
-                                                        </li>
-                                                        <li>
-                                                            @if ($brand->status_2 == 0)
-                                                                <a href="{{ route('admin.brand.publish.eurasia', $brand->id) }}">
-                                                                    <i class="fa fa-toggle-off"></i>
-                                                                    Publish<small>(Eurasia)</small>
-                                                                </a>
-                                                            @else
-                                                                <a href="{{ route('admin.brand.unpublish.eurasia', $brand->id) }}">
-                                                                    <i class="fa fa-toggle-on"></i>
-                                                                    UnPublish<small>(Eurasia)</small>
+                                                                    <i class="fa fa-toggle-on"></i> UnPublish
                                                                 </a>
                                                             @endif
                                                         </li>

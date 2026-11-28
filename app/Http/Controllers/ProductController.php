@@ -187,7 +187,6 @@ class ProductController extends Controller
                 $data['cost_price'] = $request->cost_price != NULL ? $request->cost_price : 0;
                 $data['wholesale_price'] = $request->wholesale_price != NULL ? $request->wholesale_price : 0;
                 $data['status'] = $request->cost_price == 0 ? 0 : 1;
-                $data['status_2'] = 0;
 
                 if ($request->category_id) {
 
@@ -395,7 +394,6 @@ class ProductController extends Controller
             'meta_keyword',
             'meta_description',
             'status',
-            'status_2',
 
         ]);
         $prices_data = [];
@@ -793,28 +791,6 @@ class ProductController extends Controller
         $this->recordProductStatusChanged($product, 'status', $oldStatus, 0);
         return back();
     }
-    public function productPublishForEurasia($id)
-    {
-        $product = Product::findOrFail($id);
-        $oldStatus = (int) $product->status_2;
-        $updateData = ['status_2' => 1, 'updated_by' => Auth::id()];
-        if ($product->group_display_type === null) {
-            $updateData['group_display_type'] = 0;
-        }
-        $product->update($updateData);
-        app(MeilisearchProductService::class)->indexProduct($product);
-        $this->recordProductStatusChanged($product, 'status_2', $oldStatus, 1);
-        return back();
-    }
-    public function productUnPublishForEurasia($id)
-    {
-        $product = Product::findOrFail($id);
-        $oldStatus = (int) $product->status_2;
-        $product->update(['status_2' => 0, 'updated_by' => Auth::id()]);
-        app(MeilisearchProductService::class)->indexProduct($product);
-        $this->recordProductStatusChanged($product, 'status_2', $oldStatus, 0);
-        return back();
-    }
 
     /* product search result by product sku or name for sale or like that.. */
     public function search_product(Request $request)
@@ -893,13 +869,6 @@ class ProductController extends Controller
                 ->where('product_type', 3)
                 ->where('sku', $search_result)
                 ->first();
-            if ($product == '') {
-                $product = Product::select("id", "name")
-                    ->where('status_2', 1)
-                    ->where('product_type', 3)
-                    ->where('sku', $search_result)
-                    ->first();
-            }
         }
 
         if ($product == '' || $product == null) {

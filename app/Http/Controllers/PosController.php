@@ -562,14 +562,14 @@ class PosController extends Controller
                 // passed it to a giant whereIn() — whereHas() does the same
                 // filtering in the database.
                 $this->applyPosStockFilter($query, $warehouse_id, false);
-                $query->where($warehouse_id == 1 && $web_id == 2 ? 'status_2' : 'status', 1)
+                $query->where('status', 1)
                     ->where(function ($q) use ($keyword) {
                         $q->where('name', 'LIKE', '%' . $keyword . '%')
                           ->orWhere('sku', 'LIKE', '%' . $keyword . '%');
                     });
             } elseif ($categoryId !== null) {
                 if ($type == 3) {
-                    $query->where($web_id == 2 ? 'status_2' : 'status', 1)
+                    $query->where('status', 1)
                         ->whereHas('categories', function ($q) use ($categoryId) {
                             $q->where('categories.id', $categoryId);
                         });
@@ -1082,29 +1082,16 @@ class PosController extends Controller
             }
 
             if ($request->has('keyword') && $request->keyword != '') {
-                if ($warehouse_id == 1 && $request->web_id == 2) {
-                    $data = Product::with(['files', 'productImages', 'productPrices.warehouse', 'comboProducts.product.productPrices.warehouse'])
-                        ->select('id', 'name', 'status', 'product_type', 'sku', 'weight')
-                        ->whereIn('id', $product_ids)
-                        ->where('status_2', 1)
-                        ->where(function ($q) use ($request) {
-                            $q->where('name', 'LIKE', '%' . $request->keyword . '%')
-                              ->orWhere('sku', 'LIKE', '%' . $request->keyword . '%');
-                        })
-                        ->latest('id')
-                        ->paginate(49);
-                } else {
-                    $data = Product::with(['files', 'productImages', 'productPrices.warehouse', 'comboProducts.product.productPrices.warehouse'])
-                        ->select('id', 'name', 'status', 'product_type', 'sku', 'weight')
-                        ->whereIn('id', $product_ids)
-                        ->where('status', 1)
-                        ->where(function ($q) use ($request) {
-                            $q->where('name', 'LIKE', '%' . $request->keyword . '%')
-                              ->orWhere('sku', 'LIKE', '%' . $request->keyword . '%');
-                        })
-                        ->latest('id')
-                        ->paginate(49);
-                }
+                $data = Product::with(['files', 'productImages', 'productPrices.warehouse', 'comboProducts.product.productPrices.warehouse'])
+                    ->select('id', 'name', 'status', 'product_type', 'sku', 'weight')
+                    ->whereIn('id', $product_ids)
+                    ->where('status', 1)
+                    ->where(function ($q) use ($request) {
+                        $q->where('name', 'LIKE', '%' . $request->keyword . '%')
+                          ->orWhere('sku', 'LIKE', '%' . $request->keyword . '%');
+                    })
+                    ->latest('id')
+                    ->paginate(49);
             } elseif ($request->has('id') && $request->id != '') {
                 $type = $request->type ?? 2;
                 if ($type == 3) {

@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Services\MedicinePurchase\MedicinePurchasePackaging;
 
 class PurchaseItem extends Model
 {
@@ -22,20 +21,7 @@ class PurchaseItem extends Model
 
     public function medicinePackaging(): array
     {
-        if ($this->medicine_packaging !== null) {
-            return $this->medicine_packaging;
-        }
-
-        // Legacy purchases have no historical packaging; retain their existing product-based display.
-        $product = $this->product;
-
-        return MedicinePurchasePackaging::snapshot(
-            max(0, (int) $this->quantity - (int) $this->free_qty),
-            (float) $this->tp,
-            $product?->pack_size,
-            $product?->box_size,
-            $product?->unit?->name,
-        );
+        return is_array($this->medicine_packaging) ? $this->medicine_packaging : [];
     }
 
     public function purchase(): BelongsTo

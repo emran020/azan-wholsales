@@ -23,10 +23,8 @@
                     @php
                         $editWebId = (int) old('web_id', $promo->web_id);
                         $selectedCategoryId = old('category_id', $promo->category_id);
-                        if ($editWebId === 1) {
+                        if (in_array($editWebId, [1, 2], true)) {
                             $editInitialCategories = $categories->where('status', 1);
-                        } elseif ($editWebId === 2) {
-                            $editInitialCategories = $categories->where('status_2', 1);
                         } else {
                             $editInitialCategories = collect();
                         }
@@ -69,7 +67,7 @@
 
                     <script type="text/template" id="edit_eurasia_promo_category_options">
                         @php
-                            $eurasiaCategories = $categories->where('status_2', 1);
+                            $eurasiaCategories = $categories->where('status', 1);
                             $hasSelectedInEurasia = $eurasiaCategories->contains('id', $selectedCategoryId);
                         @endphp
                         <option value="" disabled {{ !$hasSelectedInEurasia ? 'selected' : '' }}>Select Category</option>

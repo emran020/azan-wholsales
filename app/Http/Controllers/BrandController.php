@@ -73,7 +73,6 @@ class BrandController extends Controller
             'meta_description' => $request->filled('meta_description') ? $request->meta_description : null,
 
             'status' => 1,
-            'status_2' => 0,
         ];
         $brand = $this->brands->create($brandData);
 
@@ -213,25 +212,13 @@ class BrandController extends Controller
 
     public function Publish($id)
     {
-        $this->changePublishStatus((int) $id, 'status', 1, 'Brand [%s] Savers Pharma status changed to Published');
+        $this->changePublishStatus((int) $id, 'status', 1, 'Brand [%s] status changed to Published');
         return back();
     }
 
     public function UnPublish($id)
     {
-        $this->changePublishStatus((int) $id, 'status', 0, 'Brand [%s] Savers Pharma status changed to Unpublished');
-        return back();
-    }
-
-    public function PublishForEurasia($id)
-    {
-        $this->changePublishStatus((int) $id, 'status_2', 1, 'Brand [%s] Eurasia status changed to Published');
-        return back();
-    }
-
-    public function UnPublishForEurasia($id)
-    {
-        $this->changePublishStatus((int) $id, 'status_2', 0, 'Brand [%s] Eurasia status changed to Unpublished');
+        $this->changePublishStatus((int) $id, 'status', 0, 'Brand [%s] status changed to Unpublished');
         return back();
     }
 

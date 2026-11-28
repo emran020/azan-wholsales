@@ -20,13 +20,23 @@ class Reseller extends Authenticatable
         'name', 'phone', 'email', 'nid', 'password', 'status',
         'admin_status', 'deactivation_type', 'deactivated_at', 'deactivation_reason', 'reactivated_at',
         'reseller_percentage', 'is_percentage', 'packet_size_id', 'avatar',
+        'api_key', 'api_secret_hash', 'margin_type', 'margin_value',
+        'webhook_url', 'webhook_secret', 'split_allowed', 'max_slippage_percent',
+        'price_lock_minutes', 'rate_limit_per_min', 'allowed_category_ids', 'api_status',
     ];
 
-    protected $hidden = ['password', 'remember_token'];
+    protected $hidden = ['password', 'remember_token', 'api_secret_hash', 'webhook_secret'];
 
     protected $casts = [
         'deactivated_at' => 'datetime',
         'reactivated_at' => 'datetime',
+        'margin_value' => 'decimal:2',
+        'max_slippage_percent' => 'decimal:2',
+        'price_lock_minutes' => 'integer',
+        'rate_limit_per_min' => 'integer',
+        'split_allowed' => 'boolean',
+        'allowed_category_ids' => 'array',
+        'webhook_secret' => 'encrypted',
     ];
 
     protected $dates = ['deleted_at']; // Ensure soft delete works

@@ -402,14 +402,9 @@ class BulkCategoryImportRepository implements BulkCategoryImportRepositoryInterf
             $query->whereRaw('COALESCE(pp.active_offer_price, 0) <= 0');
         }
 
-        // Status (SaversPharma)
+        // Status
         if (($filters['status'] ?? '') !== '') {
             $query->where('products.status', (int) $filters['status']);
-        }
-
-        // Status (Eurasia)
-        if (($filters['status_2'] ?? '') !== '') {
-            $query->where('products.status_2', (int) $filters['status_2']);
         }
 
         // Cold chain
@@ -507,7 +502,7 @@ class BulkCategoryImportRepository implements BulkCategoryImportRepositoryInterf
     {
         $all = Category::query()
             ->orderBy('name', 'ASC')
-            ->get(['id', 'parent_id', 'name', 'status', 'status_2']);
+            ->get(['id', 'parent_id', 'name', 'status']);
 
         $byId = $all->keyBy('id');
         $childrenByParent = [];
@@ -540,17 +535,10 @@ class BulkCategoryImportRepository implements BulkCategoryImportRepositoryInterf
             }
 
             $status = (int) ($cat->status ?? 0);
-            $status2 = (int) ($cat->status_2 ?? 0);
 
-            if ($status === 1 && $status2 === 1) {
-                $site = 'all';
-                $siteTag = '[All]';
-            } elseif ($status === 1) {
-                $site = 'savers';
-                $siteTag = '[Savers]';
-            } elseif ($status2 === 1) {
-                $site = 'eurasia';
-                $siteTag = '[Eurasia]';
+            if ($status === 1) {
+                $site = 'published';
+                $siteTag = '[Published]';
             } else {
                 $site = 'unpublish';
                 $siteTag = '[Unpublish]';

@@ -3,5 +3,5 @@
     <i class="fa fa-chevron-circle-up"></i>
 </a>
 
-    <p style="text-align:center;">&copy; {{ date('Y') }} <strong>Azan Wholesale</strong> &middot; Admin Panel &middot; Rendered in <strong>{{ number_format(microtime(true) - LARAVEL_START, 3) }}s</strong></p>
+    <p style="text-align:center;">&copy; {{ date('Y') }} <strong>satronga.com</strong> &middot; Wholesale ERP &middot; Rendered in <strong>{{ number_format(microtime(true) - LARAVEL_START, 3) }}s</strong></p>
 </footer>

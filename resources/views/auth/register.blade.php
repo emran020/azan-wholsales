@@ -1,14 +1,12 @@
 <x-guest-layout>
     <x-auth-card>
         <x-slot name="logo">
-                <div class="text-center">
-                    
-            <a href="/">
-                    <img src="{{ asset('admin') }}/uploads/logos/Eurasia-supplies.png" alt="Azan Wholesale"
-                        style="margin-bottom:10px;" />
-                        
-            </a>
-                </div>
+            <div class="text-center" style="background:#0f172a;padding:16px 24px;border-radius:14px;display:inline-block;">
+                <a href="/">
+                    <img src="{{ asset('admin/uploads/logos/satronga-logo.png') }}" alt="satronga.com" style="max-height:68px;width:auto;display:block;margin:0 auto 4px;">
+                    <span style="color:#f8fafc;font-weight:700;font-size:14px;">satronga.com</span>
+                </a>
+            </div>
         </x-slot>
 
         <!-- Validation Errors -->

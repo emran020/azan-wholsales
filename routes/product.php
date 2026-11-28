@@ -5,11 +5,9 @@ use App\Http\Controllers\Adjustment\AdjustmentCreateController;
 use App\Http\Controllers\Adjustment\AdjustmentStoreController;
 use App\Http\Controllers\GroupProductController;
 use App\Http\Controllers\ComboProductController;
-use App\Http\Controllers\MedicineProductController;
 use App\Http\Controllers\Product\EditPrintProductLabel;
 use App\Http\Controllers\Product\PrintEditPrintProductLabel;
 use App\Http\Controllers\Product\PrintProductLabel;
-use App\Http\Controllers\Product\ProductAllMedicineDetailsController;
 use App\Http\Controllers\Product\PublishProduct;
 use App\Http\Controllers\Product\UnpublishProduct;
 use App\Http\Controllers\Product\ProductAllDetailsController;
@@ -69,9 +67,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 	Route::post('/combo-product/receive', [ComboProductController::class, 'receiveData'])
         ->name('combo-product.receive');
 
-    Route::resource('medicine-products', MedicineProductController::class);
-    Route::post('/medicine-product/receive', [MedicineProductController::class, 'receiveData'])
-        ->name('medicine-product.receive');
 	Route::get('/product/searchfromcomboproduct', [ProductController::class, 'search_combo_product'])
         ->name('product.search_combo_product');
 	Route::get('/product/search-combo-product-details', [ComboProductController::class, 'search_product_details'])
@@ -143,20 +138,12 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('product.publish');
     Route::post('/product/unpublish/{id}', UnpublishProduct::class)
         ->name('product.unpublish');
-    Route::get('/product/publish-for-eurasia/{id}', [ProductController::class, 'productPublishForEurasia'])
-        ->name('product.publish.eurasia');
-    Route::get('/product/unpublish-for-eurasia/{id}', [ProductController::class, 'productUnPublishForEurasia'])
-        ->name('product.unpublish.eurasia');
 
 
 	Route::get('/product/publishcombo/{id}', [ComboProductController::class, 'productPublish'])
         ->name('product.publishcombo');
     Route::get('/product/unpublishcombo/{id}', [ComboProductController::class, 'productUnPublish'])
         ->name('product.unpublishcombo');
-    Route::get('/product/publishcombo-for-eurasia/{id}', [ComboProductController::class, 'productPublishForEurasia'])
-        ->name('product.publishcombo.eurasia');
-    Route::get('/product/unpublishcombo-for-eurasia/{id}', [ComboProductController::class, 'productUnPublishForEurasia'])
-        ->name('product.unpublishcombo.eurasia');
 
 
     Route::group(['prefix' => 'product'], function () {
@@ -230,8 +217,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         ->name('product.stock_history_pdf');
     Route::get('/product/{id}/stock-history-excel', [ProductAllDetailsController::class, 'stockHistoryExcel'])
         ->name('product.stock_history_excel');
-    Route::get('/product/all-medecine-details/{id}', ProductAllMedicineDetailsController::class)
-        ->name('product.all-medecine-details');
     Route::get('/product/print-product-label/{id}', PrintProductLabel::class)
         ->name('product.print-product-label');
     Route::get('/product/edit-product-label/{id}', EditPrintProductLabel::class)

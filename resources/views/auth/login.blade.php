@@ -1,238 +1,310 @@
-{{-- <x-guest-layout>
-<x-auth-card>
-<x-slot name="logo">
-<a href="/">
-      <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-</a>
-</x-slot>
-
-<!-- Session Status -->
-<x-auth-session-status class="mb-4" :status="session('status')" />
-
-<!-- Validation Errors -->
-<x-auth-validation-errors class="mb-4" :errors="$errors" />
-
-<form method="POST" action="{{ route('login') }}">
-@csrf
-
-<!-- Email Address -->
-<div>
-      <x-label for="email" :value="__('Email')" />
-
-      <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required
-         autofocus />
-</div>
-
-<!-- Password -->
-<div class="mt-4">
-      <x-label for="password" :value="__('Password')" />
-
-      <x-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="current-password" />
-</div>
-
-<!-- Remember Me -->
-<div class="block mt-4">
-      <label for="remember_me" class="inline-flex items-center">
-         <input id="remember_me" type="checkbox"
-            class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
-            name="remember">
-         <span class="ml-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-      </label>
-</div>
-
-<div class="flex items-center justify-end mt-4">
-      @if (Route::has('password.request'))
-         <a class="underline text-sm text-gray-600 hover:text-gray-900"
-            href="{{ route('password.request') }}">
-            {{ __('Forgot your password?') }}
-         </a>
-      @endif
-
-      <x-button class="ml-3">
-         {{ __('Log in') }}
-      </x-button>
-</div>
-</form>
-</x-auth-card>
-</x-guest-layout> --}}
-
-
-
-<html>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>Login</title>
+    <title>satronga.com - Login</title>
     <script type="text/javascript">
         if (window.top !== window) {
             top.location = window.location.origin + '/admin/';
         }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="{{ asset('admin') }}/uploads/logos/Euroasia.jpg" />
+    <link rel="shortcut icon" href="{{ asset('admin/uploads/logos/satronga-icon.png') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="{{ asset('admin') }}/styles/theme.css" rel="stylesheet" />
-    <link href="{{ asset('admin') }}/styles/style.css" rel="stylesheet" />
-    <link href="{{ asset('admin') }}/styles/helpers/login.css" rel="stylesheet" />
-    <script type="text/javascript" src="{{ asset('admin') }}/js/jquery-2.0.3.min.js"></script>
-    <!--[if lt IE 9]>
-<script src="{{ asset('admin') }}/js/respond.min.js"></script>
-<![endif]-->
     <style>
-        body {
-            min-width: 350px;
+        * {
+            box-sizing: border-box;
         }
 
-        .bblue {
-            background: #fff !important;
-        }
-
-        .login-page .page-back {
+        body.login-page {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 48%, #020617 100%);
             display: flex;
             align-items: center;
-            flex-direction: column;
             justify-content: center;
-            background-size: cover !important;
-            background-position: center !important;
-            background-image: src="{{ asset('admin') }}/images/login-bgs/4.jpg') }}" !important;
+            padding: 24px 16px;
+            color: #0f172a;
         }
 
-        .contents {
-            margin: 16px;
-            border-radius: 6px;
-            padding: 32px 16px;
-            background: rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(0, 0, 0, 0.2);
+        .satronga-auth-card {
+            width: 100%;
+            max-width: 430px;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(148, 163, 184, 0.14);
         }
 
-        .login-content,
-        .login-page .login-form-links {
-            margin-top: 20px;
-            border-radius: 6px;
+        .satronga-auth-header {
+            background: linear-gradient(135deg, #0b1222 0%, #111c33 65%, #1e1b4b 100%);
+            padding: 28px 24px 24px;
+            text-align: center;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.14);
         }
 
+        .satronga-auth-logo {
+            max-height: 88px;
+            width: auto;
+            display: inline-block;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45));
+        }
+
+        .satronga-auth-domain {
+            margin: 0;
+            color: #f8fafc;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
+        .satronga-auth-subtitle {
+            margin: 4px 0 0;
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .satronga-auth-body {
+            padding: 28px 28px 24px;
+        }
+
+        .satronga-auth-heading {
+            margin: 0 0 18px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .satronga-field {
+            margin-bottom: 16px;
+        }
+
+        .satronga-field label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .satronga-input-wrap {
+            position: relative;
+        }
+
+        .satronga-input-wrap i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .satronga-input {
+            width: 100%;
+            height: 42px;
+            padding: 8px 14px 8px 38px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 13.5px;
+            color: #0f172a;
+            background: #f8fafc;
+            transition: all 0.15s ease;
+        }
+
+        .satronga-input:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        .satronga-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 6px 0 20px;
+            font-size: 12.5px;
+        }
+
+        .satronga-remember {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #475569;
+            font-weight: 500;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .satronga-link {
+            color: #4f46e5;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .satronga-link:hover {
+            color: #4338ca;
+            text-decoration: underline;
+        }
+
+        .satronga-btn-submit {
+            width: 100%;
+            height: 44px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .satronga-btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(79, 70, 229, 0.45);
+        }
+
+        .satronga-alert {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            margin-bottom: 16px;
+        }
+
+        .satronga-alert-danger {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .satronga-alert-success {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
+
+        .satronga-auth-footer {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 14px 24px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+        }
     </style>
 </head>
 
 <body class="login-page">
-    <noscript>
-        <div class="global-site-notice noscript">
-            <div class="notice-inner">
-                <p>
-                    <strong>JavaScript seems to be disabled in your browser.</strong><br>You must have JavaScript
-                    enabled in
-                    your browser to utilize the functionality of this website.
-                </p>
+    <div class="satronga-auth-card">
+        <div class="satronga-auth-header">
+            <img src="{{ asset('admin/uploads/logos/satronga-logo.png') }}" alt="satronga.com Logo" class="satronga-auth-logo">
+            <h1 class="satronga-auth-domain">satronga.com</h1>
+            <p class="satronga-auth-subtitle">Wholesale ERP &amp; Order Routing</p>
+        </div>
+
+        <div class="satronga-auth-body">
+            @if (session('status'))
+                <div class="satronga-alert satronga-alert-success">{{ session('status') }}</div>
+            @endif
+
+            @if ($errors->any())
+                <div class="satronga-alert satronga-alert-danger">
+                    @foreach ($errors->all() as $error)
+                        <div>{{ $error }}</div>
+                    @endforeach
+                </div>
+            @endif
+
+            <div id="login">
+                <h2 class="satronga-auth-heading">Sign in to your account</h2>
+                <form action="{{ route('login') }}" method="POST" accept-charset="utf-8">
+                    @csrf
+                    <div class="satronga-field">
+                        <label for="email">Email Address</label>
+                        <div class="satronga-input-wrap">
+                            <i class="fa fa-envelope"></i>
+                            <input id="email" class="satronga-input" type="email" name="email"
+                                value="{{ old('email') }}" required autofocus placeholder="you@satronga.com">
+                        </div>
+                    </div>
+
+                    <div class="satronga-field">
+                        <label for="password">Password</label>
+                        <div class="satronga-input-wrap">
+                            <i class="fa fa-lock"></i>
+                            <input id="password" class="satronga-input" type="password" name="password"
+                                required autocomplete="current-password" placeholder="Enter your password">
+                        </div>
+                    </div>
+
+                    <div class="satronga-row">
+                        <label class="satronga-remember" for="remember">
+                            <input type="checkbox" name="remember" value="1" id="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#forgot_password" class="satronga-link forgot_password_link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="satronga-btn-submit">
+                        Sign In &nbsp;<i class="fa fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div id="forgot_password" style="display: none;">
+                <h2 class="satronga-auth-heading">Reset your password</h2>
+                <form action="{{ Route::has('password.email') ? route('password.email') : '#' }}" method="POST">
+                    @csrf
+                    <div class="satronga-field">
+                        <label for="forgot_email">Email Address</label>
+                        <div class="satronga-input-wrap">
+                            <i class="fa fa-envelope"></i>
+                            <input id="forgot_email" type="email" name="email" class="satronga-input"
+                                placeholder="Enter your account email" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="satronga-btn-submit">Send Reset Link</button>
+                    <div style="text-align:center;margin-top:14px;">
+                        <a href="#login" class="satronga-link login_link"><i class="fa fa-chevron-left"></i> Back to Sign In</a>
+                    </div>
+                </form>
             </div>
         </div>
-    </noscript>
-    <div class="page-back">
-        <div class="contents">
-            <div class="text-center">
-                <img src="{{ asset('admin') }}/uploads/logos/saverspharma-logo.png" alt="Azan Wholesale"
-                    style="margin-bottom:10px;width:250px" />
-            </div>
-            <div id="login">
-                <div class="container">
-                    <div class="login-form-div">
-                        <div class="login-content">
-                            <form action="{{ route('login') }}" class="login" data-toggle="validator"
-                                method="post" accept-charset="utf-8">
-                                <input type="hidden" name="token" value="4bfbefce955bd249c175fb21f46f0a9c" />
-                                @csrf
-                                <div class="div-title col-sm-12">
-                                    <h3 class="text-primary">Please login to your account.</h3>
-                                </div>
-                                <div class="col-sm-12">
-                                    <div class="textbox-wrap form-group">
-                                        <div class="input-group">
-                                            <span class="input-group-addon" for="email" :value="__('Email')"><i
-                                                    class="fa fa-user"></i></span>
-                                            <input id="email" class="block mt-1 w-full form-control" type="email" name="email"
-                                                :value="old('email')" value="" required  placeholder="User Name" />
-                                        </div>
-                                    </div>
-                                    <div class="textbox-wrap form-group">
-                                        <div class="input-group">
-                                            <span class="input-group-addon" for="password" :value="__('Password')"><i
-                                                    class="fa fa-key"></i></span>
-                                            <input id="" class="block mt-1 w-full form-control" type="password"
-                                                name="password" value="" required  placeholder="Password" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-action col-sm-12">
-                                    <div class="checkbox pull-left">
-                                        <div class="custom-checkbox">
-                                            <input type="checkbox" name="remember" value="1" id="remember" />
-                                        </div>
-                                        <span class="checkbox-text pull-left"><label for="remember">Remember
-                                                me</label></span>
-                                    </div>
-                                    <button type="submit" class="btn btn-success pull-right">Login &nbsp; <i
-                                            class="fa fa-sign-in"></i></button>
-                                </div>
 
-                            </form>
-                            <div class="clearfix"></div>
-                        </div>
-                        <div class="login-form-links link2">
-                            <h4 class="text-danger">Forgot your password?</h4>
-                            <span>Don't worry!</span>
-                            <a href="#forgot_password" class="text-danger forgot_password_link">click here</a>
-                            <span>to reset</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div id="forgot_password" style="display: none;">
-                <div class=" container">
-                    <div class="login-form-div">
-                        <div class="login-content">
-                            <div class="div-title col-sm-12">
-                                <h3 class="text-primary">Forgot Password</h3>
-                            </div>
-                            <form action=""
-                                class="login" data-toggle="validator" method="post" accept-charset="utf-8">
-                                <input type="hidden" name="token" value="4bfbefce955bd249c175fb21f46f0a9c" />
-                                <div class="col-sm-12">
-                                    <p>
-                                        Please type email address to get reset instructions
-                                    </p>
-                                    <div class="textbox-wrap form-group">
-                                        <div class="input-group">
-                                            <span class="input-group-addon "><i class="fa fa-envelope"></i></span>
-                                            <input type="email" name="forgot_email" class="form-control "
-                                                placeholder="Email Address" required="required" />
-                                        </div>
-                                    </div>
-                                    <div class="form-action">
-                                        <a class="btn btn-success pull-left login_link" href="#login">
-                                            <i class="fa fa-chevron-left"></i> Back </a>
-                                        <button type="submit" class="btn btn-primary pull-right">
-                                            Submit &nbsp;&nbsp; <i class="fa fa-envelope"></i>
-                                        </button>
-                                    </div>
-
-                                </div>
-                            </form>
-                            <div class="clearfix"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="satronga-auth-footer">
+            &copy; {{ date('Y') }} <strong>satronga.com</strong> &middot; All rights reserved
         </div>
     </div>
-    <script src="{{ asset('admin') }}/js/jquery.js"></script>
-    <script src="{{ asset('admin') }}/js/bootstrap.min.js"></script>
-    <script src="{{ asset('admin') }}/js/jquery.cookie.js"></script>
-    <script src="{{ asset('admin') }}/js/login.js"></script>
+
+    <script src="{{ asset('admin') }}/js/jquery-2.0.3.min.js"></script>
     <script type="text/javascript">
-        $(document).ready(function() {
+        $(document).ready(function () {
             localStorage.clear();
-            var hash = window.location.hash;
-            if (hash && hash != '') {
-                $("#login").hide();
-                $(hash).show();
+            $('.forgot_password_link').on('click', function (e) {
+                e.preventDefault();
+                $('#login').hide();
+                $('#forgot_password').fadeIn(150);
+            });
+            $('.login_link').on('click', function (e) {
+                e.preventDefault();
+                $('#forgot_password').hide();
+                $('#login').fadeIn(150);
+            });
+            if (window.location.hash === '#forgot_password') {
+                $('#login').hide();
+                $('#forgot_password').show();
             }
         });
     </script>

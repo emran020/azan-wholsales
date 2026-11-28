@@ -12,13 +12,9 @@ use App\Observers\ProductObserver;
 use App\Observers\ProductPriceObserver;
 use App\Repositories\Contracts\CustomerRefundRepositoryInterface;
 use App\Repositories\Contracts\GenericRepositoryInterface;
-use App\Repositories\Contracts\MedicineProductRepositoryInterface;
-use App\Repositories\Contracts\MedicinePurchaseRepositoryInterface;
 use App\Repositories\Contracts\ProductFormRepositoryInterface;
 use App\Repositories\CustomerRefundRepository;
 use App\Repositories\GenericRepository;
-use App\Repositories\MedicineProductRepository;
-use App\Repositories\MedicinePurchaseRepository;
 use App\Repositories\ProductFormRepository;
 use EurasiaCore\Repositories\InventoryReportRepository;
 use EurasiaCore\Repositories\RepositoryInterfaces\InventoryReportRepositoryInterface;
@@ -51,8 +47,6 @@ class AppServiceProvider extends ServiceProvider
         );
         $this->app->bind(GenericRepositoryInterface::class, GenericRepository::class);
         $this->app->bind(ProductFormRepositoryInterface::class, ProductFormRepository::class);
-        $this->app->bind(MedicineProductRepositoryInterface::class, MedicineProductRepository::class);
-        $this->app->bind(MedicinePurchaseRepositoryInterface::class, MedicinePurchaseRepository::class);
         $this->app->bind(
             \App\Repositories\RepositoryInterfaces\PurchaseRepositoryInterface::class,
             \App\Repositories\PurchaseRepository::class,

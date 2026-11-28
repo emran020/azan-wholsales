@@ -150,7 +150,6 @@ class MeilisearchProductService
             'product_type' => (int) $product->product_type,
             'group_display_type' => (int) ($product->group_display_type ?? 0),
             'status' => (int) $product->status,
-            'status_2' => (int) ($product->status_2 ?? 0),
             'short_description' => $product->short_description ?? '',
             'meta_title' => $product->meta_title ?? '',
             'meta_keyword' => $product->meta_keyword ?? '',

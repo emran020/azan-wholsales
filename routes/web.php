@@ -95,9 +95,6 @@ require __DIR__ . '/account.php';
 // Purchase
 require __DIR__ . '/purchase.php';
 
-//Medicine Purchase
-require __DIR__ . '/medicinePurchase.php';
-
 // Purchase Return
 require __DIR__ . '/purchaseReturn.php';
 
@@ -175,8 +172,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
         Route::post('/brand-status', [BrandController::class, 'activeInactive'])->name('brand.status');
         Route::get('/brand-publish/{id}', [BrandController::class, 'Publish'])->name('brand.publish');
         Route::get('/brand-un-publish/{id}', [BrandController::class, 'UnPublish'])->name('brand.unpublish');
-        Route::get('/brand-publish-eurasia/{id}', [BrandController::class, 'PublishForEurasia'])->name('brand.publish.eurasia');
-        Route::get('/brand-un-publish-eurasia/{id}', [BrandController::class, 'UnPublishForEurasia'])->name('brand.unpublish.eurasia');
 
         // Category routes //
         Route::resource('categories', CategoryController::class);
@@ -224,8 +219,6 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
 
         Route::get('/category-publish/{id}', [CategoryController::class, 'Publish'])->name('category.publish');
         Route::get('/category-un-publish/{id}', [CategoryController::class, 'UnPublish'])->name('category.unpublish');
-        Route::get('/category-publish-eurasia/{id}', [CategoryController::class, 'PublishForEurasia'])->name('category.publish.eurasia');
-        Route::get('/category-un-publish-eurasia/{id}', [CategoryController::class, 'UnPublishForEurasia'])->name('category.unpublish.eurasia');
 
 
         Route::post('/category-home-menu-order-update', [CategoryController::class, 'topMenuOrderUpdate'])->name('category.topMenuOrderUpdate');
@@ -373,6 +366,9 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['auth']], 
     //redx api
     Route::get('redx/api/{districtName}', [RedxController::class, 'getAreasByDistrict'])->name('getAreasByDistrict');
     Route::post('redx/parcel_store', [RedxController::class, 'parcel_store'])->name('parcel_store');
+
+    // Multi-Wholesaler Aggregation & Smart Reseller Order Routing
+    require __DIR__ . '/wholesalerRouting.php';
 });
 Route::controller(FacebookController::class)->group(function () {
 

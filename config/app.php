@@ -183,6 +183,7 @@ return [
         App\Providers\RouteServiceProvider::class,
         App\Providers\FileManagementServiceProvider::class,
         App\Providers\AiServiceProvider::class,
+        App\Providers\WholesalerRoutingServiceProvider::class,
 
     ],
 

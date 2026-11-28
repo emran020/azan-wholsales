@@ -113,10 +113,10 @@
 
                                     <script type="text/template" id="eurasia_parent_options">
                                         <option value="">Select Category</option>
-                                        @forelse($parent_categories->where('status_2', 1) as $category)
+                                        @forelse($parent_categories->where('status', 1) as $category)
                                             <option value="{{ $category->id }}"><strong>{{ Str::upper($category->name) }}</strong></option>
                                             <optgroup label="Sub For {{ Str::upper($category->name) }}">
-                                                @forelse($category->subcategories->where('status_2', 1) as $subcategory)
+                                                @forelse($category->subcategories->where('status', 1) as $subcategory)
                                                     <option value="{{ $subcategory->id }}">{{ $subcategory->name }}</option>
                                                 @empty
                                                 @endforelse
