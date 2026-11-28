@@ -1,0 +1,168 @@
+/*=====Table Data=========*/
+.tableHead{font-family:Tahoma, Geneva, sans-serif;font-size:18px;color:#515151;line-height:22px;text-transform:capitalize;font-weight:normal;
+	text-align:left;}
+.addressHead{
+font-family:Tahoma, Geneva, sans-serif;
+font-size:12px;
+color:#515151;
+
+line-height:16px;
+
+text-transform:capitalize;
+
+font-weight:normal;
+
+text-align:left;
+
+font-weight:bold;
+
+}
+
+.addressHead span{
+
+font-weight:normal;
+
+text-transform:none;
+
+}
+
+.tableText{
+
+font-family:Tahoma, Geneva, sans-serif;
+
+font-size:15px;
+
+color:#515151;
+
+line-height:22px;
+
+text-transform:capitalize;
+
+font-weight:normal;
+
+text-align:left;
+
+}
+
+.pone{
+
+background:none;
+
+border:none;
+
+font-family:Tahoma, Geneva, sans-serif;
+
+font-size:15px;
+
+color:#515151;
+
+line-height:22px;
+
+text-transform:capitalize;
+
+font-weight:normal;
+
+text-align:center;
+
+}
+
+/*=====logo======*/
+
+a.ComName{
+
+font-family:Tahoma, Geneva, sans-serif;
+
+font-size:20px;
+
+color:#515151;
+
+line-height:50px;
+
+text-transform:capitalize;
+
+font-weight:normal;
+
+}
+
+a.ComName:hover{
+
+text-decoration:underline;
+
+}
+
+/*=====Table border=========*/
+
+.borderLt{
+
+border-left:1px solid #7f7f7f;
+
+border-top:1px solid #7f7f7f;
+
+}
+
+.borderRb{
+
+border-right:1px solid #7f7f7f;
+
+border-bottom:1px solid #7f7f7f;
+
+}
+
+.borderT{
+
+border-top:1px solid #7f7f7f;
+
+}
+
+.borderB{
+
+border-bottom:1px solid #7f7f7f;
+
+}
+
+.borderL{
+
+border-left:1px solid #7f7f7f;
+
+}
+
+.borderR{
+
+border-right:1px solid #7f7f7f;
+
+}
+
+/*=====Table padding=========*/
+
+.padding3x10{ padding:3px 10px;}
+
+.padding15x10{ padding:10px 10px;}
+
+.bodyTable{
+
+width:900px;
+
+margin:0 auto;
+
+}
+
+
+
+.companyLink{
+
+font-family:Tahoma, Geneva, sans-serif;
+
+font-size:15px;
+
+line-height:22px;
+
+color:#515151;
+
+}
+
+.companyLink:hover{
+
+text-decoration:underline;
+
+}
+

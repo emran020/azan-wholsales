@@ -1,0 +1,61 @@
+/* Custom Styles */
+.error-msg{
+    height: 18px;
+}
+
+/* Indent sidebar submenu items so nesting under a parent menu is visually clear */
+.nav.main-menu > li > ul > li > a {
+    padding-left: 15px;
+}
+.nav.main-menu > li > ul > li > ul > li > a {
+    padding-left: 30px;
+}
+.nav.main-menu > li > ul > li > ul > li > ul > li > a {
+    padding-left: 45px;
+}
+
+/* Responsive Admin Panel Layout */
+#main-con {
+    display: flex;
+    min-height: calc(100vh - 40px);
+}
+
+@media (max-width: 767px) {
+    #main-con {
+        flex-direction: column;
+        position: relative;
+    }
+    .sidebar-con {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1050; 
+    }
+    /* When the sidebar menu is expanded, make it an overlay panel */
+    #sidebar_menu.in, #sidebar_menu.collapsing {
+        background: #fff; /* fallback */
+        width: 250px;
+        height: 100vh;
+        overflow-y: auto;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+    }
+    /* Set background to match the theme's sidebar color, typically dark grey/black */
+    .sidebar-inner {
+        background-color: #2b3643; /* Modify this to match your sidebar theme color */
+        height: 100%;
+    }
+    
+    .content-con {
+        width: 100%;
+        padding: 10px;
+    }
+
+    /* Make all tables responsive on mobile */
+    .table, .dataTable, .box-content table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+}
